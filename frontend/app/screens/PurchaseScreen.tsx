@@ -62,7 +62,7 @@ export default function PurchaseScreen({ route, navigation }: any) {
 
       if (response.ok) {
         Alert.alert('نجاح', data.message, [
-          { text: 'حسناً', onPress: () => navigation.navigate('الرئيسية') },
+          { text: 'حسناً', onPress: () => navigation.navigate('UserHome', { screen: 'الرئيسية' }) },
         ]);
       } else {
         Alert.alert('خطأ', data.detail || 'فشل إرسال الطلب');
