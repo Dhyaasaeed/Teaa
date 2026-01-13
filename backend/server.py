@@ -138,19 +138,19 @@ class PasswordRecovery(BaseModel):
 @app.on_event("startup")
 async def startup_db():
     # Create admin user if not exists
-    admin = await users_collection.find_one({"email": "admin@cloudmining.com"})
+    admin = await users_collection.find_one({"email": "teaa.saeed@gmail.com"})
     if not admin:
         admin_data = {
             "name": "Admin",
-            "email": "admin@cloudmining.com",
-            "password": hash_password("admin123"),
+            "email": "teaa.saeed@gmail.com",
+            "password": hash_password("T1E2A3A4"),
             "role": "admin",
             "balance": 0,
             "total_earnings": 0,
             "referral_code": "ADMIN",
             "referred_by": None,
-            "recovery_question": "What is your admin code?",
-            "recovery_answer": "admin123",
+            "recovery_question": "ما هو كود الأدمن؟",
+            "recovery_answer": "admin2025",
             "created_at": datetime.utcnow()
         }
         await users_collection.insert_one(admin_data)
