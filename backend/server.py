@@ -159,39 +159,62 @@ async def startup_db():
     plans_count = await plans_collection.count_documents({})
     if plans_count == 0:
         sample_plans = [
-            {
-                "name": "خطة المبتدئين",
-                "price": 100,
-                "duration_days": 30,
-                "hash_rate": "10 TH/s",
-                "daily_return": 3.5,
-                "description": "خطة مثالية للمبتدئين",
-                "features": ["دعم فني 24/7", "سحب يومي", "عوائد مضمونة"],
-                "is_active": True,
-                "created_at": datetime.utcnow()
-            },
-            {
-                "name": "خطة المحترفين",
-                "price": 500,
-                "duration_days": 90,
-                "hash_rate": "50 TH/s",
-                "daily_return": 18,
-                "description": "للمستثمرين المحترفين",
-                "features": ["قوة تعدين عالية", "عوائد يومية أكبر", "دعم مميز"],
-                "is_active": True,
-                "created_at": datetime.utcnow()
-            },
-            {
-                "name": "خطة VIP",
-                "price": 2000,
-                "duration_days": 180,
-                "hash_rate": "200 TH/s",
-                "daily_return": 75,
-                "description": "خطة VIP للمستثمرين الكبار",
-                "features": ["أعلى عوائد", "دعم VIP حصري", "أولوية في السحب", "بونص إحالة 10%"],
-                "is_active": True,
-                "created_at": datetime.utcnow()
-            }
+            # خطط المبتدئين (1-10)
+            {"name": "خطة البداية", "price": 50, "duration_days": 15, "hash_rate": "5 TH/s", "daily_return": 1.8, "description": "أفضل خطة للتجربة", "features": ["دعم فني", "سحب يومي", "عوائد ثابتة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة المبتدئين", "price": 100, "duration_days": 30, "hash_rate": "10 TH/s", "daily_return": 3.5, "description": "خطة مثالية للمبتدئين", "features": ["دعم فني 24/7", "سحب يومي", "عوائد مضمونة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الأساسية", "price": 150, "duration_days": 30, "hash_rate": "15 TH/s", "daily_return": 5.2, "description": "استثمار آمن ومضمون", "features": ["دعم فني", "عوائد يومية", "ضمان شامل"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة النمو", "price": 200, "duration_days": 45, "hash_rate": "20 TH/s", "daily_return": 7, "description": "لنمو استثمارك", "features": ["قوة تعدين عالية", "دعم مميز", "عوائد أعلى"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة التطور", "price": 250, "duration_days": 60, "hash_rate": "25 TH/s", "daily_return": 8.8, "description": "تطور مستمر للأرباح", "features": ["استثمار آمن", "عوائد متزايدة", "دعم متواصل"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الطاقة", "price": 300, "duration_days": 60, "hash_rate": "30 TH/s", "daily_return": 10.5, "description": "طاقة تعدين قوية", "features": ["أداء عالي", "استقرار تام", "عوائد ممتازة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الإنجاز", "price": 350, "duration_days": 75, "hash_rate": "35 TH/s", "daily_return": 12.5, "description": "حقق إنجازاتك المالية", "features": ["تعدين مستقر", "أرباح متزايدة", "دعم VIP"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الذهبية", "price": 400, "duration_days": 90, "hash_rate": "40 TH/s", "daily_return": 14.5, "description": "استثمار ذهبي مربح", "features": ["قوة ذهبية", "عوائد ممتازة", "أولوية السحب"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة التميز", "price": 450, "duration_days": 90, "hash_rate": "45 TH/s", "daily_return": 16.2, "description": "تميز في الاستثمار", "features": ["أداء متميز", "دعم حصري", "عوائد مميزة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة المحترفين", "price": 500, "duration_days": 90, "hash_rate": "50 TH/s", "daily_return": 18, "description": "للمستثمرين المحترفين", "features": ["قوة تعدين عالية", "عوائد يومية أكبر", "دعم مميز"], "is_active": True, "created_at": datetime.utcnow()},
+            
+            # خطط المتوسطة (11-30)
+            {"name": "خطة الماسية", "price": 600, "duration_days": 120, "hash_rate": "60 TH/s", "daily_return": 22, "description": "استثمار ماسي", "features": ["قوة هائلة", "عوائد ماسية", "دعم VIP"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة البلاتينية", "price": 700, "duration_days": 120, "hash_rate": "70 TH/s", "daily_return": 26, "description": "مستوى بلاتيني", "features": ["تعدين احترافي", "أرباح كبيرة", "دعم مخصص"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة النخبة", "price": 800, "duration_days": 150, "hash_rate": "80 TH/s", "daily_return": 30, "description": "للنخبة فقط", "features": ["قوة استثنائية", "عوائد ضخمة", "خدمة متميزة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة السريعة", "price": 900, "duration_days": 150, "hash_rate": "90 TH/s", "daily_return": 34, "description": "أرباح سريعة", "features": ["سرعة فائقة", "عوائد سريعة", "استقرار عالي"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة القوة", "price": 1000, "duration_days": 180, "hash_rate": "100 TH/s", "daily_return": 38, "description": "قوة تعدين كبيرة", "features": ["أداء قوي", "ربح مضاعف", "أمان تام"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الطاقة الكبرى", "price": 1200, "duration_days": 180, "hash_rate": "120 TH/s", "daily_return": 46, "description": "طاقة هائلة", "features": ["قوة كبيرة", "عوائد ضخمة", "دعم كامل"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الإمبراطورية", "price": 1400, "duration_days": 180, "hash_rate": "140 TH/s", "daily_return": 54, "description": "بناء إمبراطوريتك", "features": ["قوة إمبراطورية", "أرباح ملكية", "خدمة ملكية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الملوك", "price": 1600, "duration_days": 180, "hash_rate": "160 TH/s", "daily_return": 62, "description": "للملوك فقط", "features": ["قوة ملكية", "عوائد ملكية", "معاملة خاصة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الأساطير", "price": 1800, "duration_days": 180, "hash_rate": "180 TH/s", "daily_return": 70, "description": "كن أسطورة", "features": ["قوة أسطورية", "أرباح خيالية", "دعم أسطوري"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة VIP", "price": 2000, "duration_days": 180, "hash_rate": "200 TH/s", "daily_return": 78, "description": "خطة VIP للمستثمرين الكبار", "features": ["أعلى عوائد", "دعم VIP حصري", "أولوية في السحب", "بونص إحالة 10%"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الأبطال", "price": 2200, "duration_days": 240, "hash_rate": "220 TH/s", "daily_return": 87, "description": "للأبطال الحقيقيين", "features": ["قوة خارقة", "عوائد بطولية", "امتيازات خاصة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة المليونير", "price": 2500, "duration_days": 240, "hash_rate": "250 TH/s", "daily_return": 100, "description": "طريقك للمليون", "features": ["استثمار ضخم", "أرباح مليونية", "دعم متكامل"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة العظمة", "price": 2800, "duration_days": 270, "hash_rate": "280 TH/s", "daily_return": 112, "description": "عظمة الاستثمار", "features": ["قوة عظيمة", "عوائد عظيمة", "خدمة عظيمة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الانتصار", "price": 3000, "duration_days": 270, "hash_rate": "300 TH/s", "daily_return": 120, "description": "انتصر باستثمارك", "features": ["قوة منتصرة", "أرباح منتصرة", "نجاح مضمون"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة السلطان", "price": 3500, "duration_days": 300, "hash_rate": "350 TH/s", "daily_return": 140, "description": "سلطنة الأرباح", "features": ["حكم الأرباح", "قوة سلطانية", "معاملة خاصة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الإمبراطور", "price": 4000, "duration_days": 300, "hash_rate": "400 TH/s", "daily_return": 160, "description": "كن إمبراطوراً", "features": ["سلطة مطلقة", "أرباح إمبراطورية", "خدمة إمبراطورية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة التاج", "price": 4500, "duration_days": 330, "hash_rate": "450 TH/s", "daily_return": 180, "description": "ضع التاج", "features": ["التاج الذهبي", "أرباح ملكية", "امتيازات التاج"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة العرش", "price": 5000, "duration_days": 365, "hash_rate": "500 TH/s", "daily_return": 200, "description": "اجلس على العرش", "features": ["عرش الأرباح", "قوة مطلقة", "مكانة عالية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الأسد", "price": 5500, "duration_days": 365, "hash_rate": "550 TH/s", "daily_return": 220, "description": "كن أسد السوق", "features": ["قوة الأسد", "شجاعة الأرباح", "هيبة خاصة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الصقر", "price": 6000, "duration_days": 365, "hash_rate": "600 TH/s", "daily_return": 240, "description": "حلق عالياً", "features": ["رؤية ثاقبة", "سرعة الصقر", "أرباح محلقة"], "is_active": True, "created_at": datetime.utcnow()},
+            
+            # خطط المتقدمة (31-50)
+            {"name": "خطة النسر", "price": 7000, "duration_days": 365, "hash_rate": "700 TH/s", "daily_return": 280, "description": "نسر الاستثمار", "features": ["قوة النسر", "أرباح هائلة", "سيطرة كاملة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الفهد", "price": 8000, "duration_days": 365, "hash_rate": "800 TH/s", "daily_return": 320, "description": "سرعة الفهد", "features": ["سرعة خاطفة", "قوة مدمرة", "أرباح سريعة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة التنين", "price": 10000, "duration_days": 365, "hash_rate": "1000 TH/s", "daily_return": 400, "description": "قوة التنين", "features": ["قوة تنين", "نار الأرباح", "سلطة مطلقة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة العملاق", "price": 12000, "duration_days": 365, "hash_rate": "1200 TH/s", "daily_return": 480, "description": "عملاق الأرباح", "features": ["حجم ضخم", "قوة عملاقة", "أرباح عملاقة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الجبار", "price": 15000, "duration_days": 365, "hash_rate": "1500 TH/s", "daily_return": 600, "description": "جبروت الاستثمار", "features": ["جبروت مطلق", "قوة لا تقهر", "أرباح جبارة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الأبدية", "price": 18000, "duration_days": 365, "hash_rate": "1800 TH/s", "daily_return": 720, "description": "استثمار أبدي", "features": ["دوام الأرباح", "قوة أبدية", "نجاح دائم"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة اللانهائية", "price": 20000, "duration_days": 365, "hash_rate": "2000 TH/s", "daily_return": 800, "description": "لا نهاية للأرباح", "features": ["قوة لا نهائية", "أرباح لا محدودة", "نجاح مستمر"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة السوبر", "price": 25000, "duration_days": 365, "hash_rate": "2500 TH/s", "daily_return": 1000, "description": "سوبر الأرباح", "features": ["قوة خارقة", "سرعة فائقة", "أرباح سوبر"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الألترا", "price": 30000, "duration_days": 365, "hash_rate": "3000 TH/s", "daily_return": 1200, "description": "ألترا باور", "features": ["قوة ألترا", "تقنية متقدمة", "أرباح ألترا"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الميجا", "price": 35000, "duration_days": 365, "hash_rate": "3500 TH/s", "daily_return": 1400, "description": "ميجا استثمار", "features": ["قوة ميجا", "حجم ضخم", "أرباح ميجا"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الجيجا", "price": 40000, "duration_days": 365, "hash_rate": "4000 TH/s", "daily_return": 1600, "description": "جيجا باور", "features": ["قوة جيجا", "سرعة هائلة", "أرباح جيجا"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة التيرا", "price": 50000, "duration_days": 365, "hash_rate": "5000 TH/s", "daily_return": 2000, "description": "تيرا هاش", "features": ["قوة تيرا", "استثمار ضخم", "أرباح تيرا"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة البيتا", "price": 60000, "duration_days": 365, "hash_rate": "6000 TH/s", "daily_return": 2400, "description": "بيتا هاش", "features": ["تقنية متقدمة", "أداء عالي", "عوائد ضخمة"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الإكزا", "price": 75000, "duration_days": 365, "hash_rate": "7500 TH/s", "daily_return": 3000, "description": "إكزا هاش", "features": ["قوة إكزا", "تكنولوجيا فائقة", "أرباح خيالية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الزيتا", "price": 100000, "duration_days": 365, "hash_rate": "10000 TH/s", "daily_return": 4000, "description": "زيتا باور", "features": ["قوة زيتا", "مستوى فلكي", "أرباح فلكية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة اليوتا", "price": 150000, "duration_days": 365, "hash_rate": "15000 TH/s", "daily_return": 6000, "description": "يوتا هاش", "features": ["قوة يوتا", "أعلى مستوى", "أرباح قياسية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الكوانتوم", "price": 200000, "duration_days": 365, "hash_rate": "20000 TH/s", "daily_return": 8000, "description": "كوانتوم باور", "features": ["تقنية كوانتوم", "قوة كوانتوم", "عصر جديد"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الكون", "price": 250000, "duration_days": 365, "hash_rate": "25000 TH/s", "daily_return": 10000, "description": "قوة الكون", "features": ["قوة كونية", "استثمار كوني", "أرباح كونية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة المجرة", "price": 300000, "duration_days": 365, "hash_rate": "30000 TH/s", "daily_return": 12000, "description": "مجرة الأرباح", "features": ["قوة مجرية", "نطاق واسع", "أرباح مجرية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة الكوزمو", "price": 400000, "duration_days": 365, "hash_rate": "40000 TH/s", "daily_return": 16000, "description": "كوزمو باور", "features": ["قوة كوزمو", "بلا حدود", "أرباح كوزمية"], "is_active": True, "created_at": datetime.utcnow()},
+            {"name": "خطة المطلقة", "price": 500000, "duration_days": 365, "hash_rate": "50000 TH/s", "daily_return": 20000, "description": "القوة المطلقة", "features": ["قوة مطلقة", "سلطة كاملة", "أرباح مطلقة"], "is_active": True, "created_at": datetime.utcnow()},
         ]
         await plans_collection.insert_many(sample_plans)
 
