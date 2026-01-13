@@ -46,6 +46,7 @@ export default function PurchaseScreen({ route, navigation }: any) {
 
     setLoading(true);
     try {
+      console.log('Sending purchase request...');
       const response = await fetch(`${API_URL}/api/purchases`, {
         method: 'POST',
         headers: {
@@ -59,15 +60,32 @@ export default function PurchaseScreen({ route, navigation }: any) {
       });
 
       const data = await response.json();
+      console.log('Purchase response:', data);
 
       if (response.ok) {
-        Alert.alert('نجاح', data.message, [
-          { text: 'حسناً', onPress: () => navigation.navigate('UserHome', { screen: 'الرئيسية' }) },
-        ]);
+        // Reset the image and show success
+        setPaymentProof(null);
+        Alert.alert(
+          'نجاح ✅', 
+          data.message || 'تم إرسال الطلب بنجاح، سيتم مراجعته خلال 24 ساعة',
+          [
+            { 
+              text: 'حسناً', 
+              onPress: () => {
+                // Navigate back to home
+                if (navigation.canGoBack()) {
+                  navigation.goBack();
+                  navigation.goBack();
+                }
+              }
+            },
+          ]
+        );
       } else {
         Alert.alert('خطأ', data.detail || 'فشل إرسال الطلب');
       }
     } catch (error) {
+      console.error('Purchase error:', error);
       Alert.alert('خطأ', 'حدث خطأ أثناء إرسال الطلب');
     } finally {
       setLoading(false);
