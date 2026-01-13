@@ -13,13 +13,25 @@ import { Ionicons } from '@expo/vector-icons';
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     Alert.alert(
       'تسجيل الخروج',
       'هل أنت متأكد من تسجيل الخروج؟',
       [
         { text: 'إلغاء', style: 'cancel' },
-        { text: 'تسجيل الخروج', onPress: logout, style: 'destructive' },
+        { 
+          text: 'تسجيل الخروج', 
+          onPress: async () => {
+            try {
+              await logout();
+              Alert.alert('نجاح', 'تم تسجيل الخروج بنجاح');
+            } catch (error) {
+              console.error('Logout error:', error);
+              Alert.alert('خطأ', 'حدث خطأ أثناء تسجيل الخروج');
+            }
+          },
+          style: 'destructive' 
+        },
       ]
     );
   };
