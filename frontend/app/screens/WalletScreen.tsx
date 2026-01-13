@@ -41,8 +41,8 @@ export default function WalletScreen({ navigation }: any) {
       ]);
 
       setStats(statsData);
-      setEarnings(earningsData);
-      setWithdrawals(withdrawalsData);
+      setEarnings(Array.isArray(earningsData) ? earningsData : []);
+      setWithdrawals(Array.isArray(withdrawalsData) ? withdrawalsData : []);
     } catch (error) {
       console.error('Error loading data:', error);
     } finally {
