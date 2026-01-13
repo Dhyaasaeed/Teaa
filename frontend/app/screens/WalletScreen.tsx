@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -20,10 +20,41 @@ export default function WalletScreen({ navigation }: any) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
+  const loadData = useCallback(async () => {
+    try {
+      const [statsRes, earningsRes, withdrawalsRes] = await Promise.all([
+        fetch(`${API_URL}/api/dashboard/stats`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        fetch(`${API_URL}/api/earnings/my`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        fetch(`${API_URL}/api/withdrawals/my`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+      ]);
+
+      const [statsData, earningsData, withdrawalsData] = await Promise.all([
+        statsRes.json(),
+        earningsRes.json(),
+        withdrawalsRes.json(),
+      ]);
+
+      setStats(statsData);
+      setEarnings(earningsData);
+      setWithdrawals(withdrawalsData);
+    } catch (error) {
+      console.error('Error loading data:', error);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, [token]);
+
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
       loadData();
-    }, [])
+    }, [loadData])
   );
 
   const loadData = async () => {
